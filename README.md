@@ -44,7 +44,7 @@ This project is to design and implement the following two components of a databa
 # Deadline
 
 <div align="justify">
-  Due: 5PM 11 March 2025 (Tuesday)
+5PM 11 March 2025 (Tuesday)
 </div>
 
 # 3. Materials to submit include
