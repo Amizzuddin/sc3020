@@ -1,7 +1,8 @@
+<div style="text-align:justify;">
 # SC3020
 Database Systems Principles
 
-# 1. Introduction 
+# 1. Introduction
 
 This project is to design and implement the following two
 components of a database management system, storage and indexing.
@@ -40,9 +41,11 @@ components of a database management system, storage and indexing.
         the data blocks one by one) and its running time (for comparison)
 
 # Project 1 Deadline
-  (1) Due: 5PM 11 March 2025 (Tue)
 
-# 3. Materials to submit include:
+  Due: 5PM 11 March 2025 (Tue)
+
+# 3. Materials to submit include
+
   (1) A report (at most 20 pages long) including:
       • Design of the storage component and the B+ tree component. It is
         suggested to use some figures to illustrate the designs.
@@ -63,15 +66,8 @@ components of a database management system, storage and indexing.
   GoogleDrive URLs and include the URLs on the first page of the report. Make sure
   you grant the users with the URLs the access permission and do NOT share the
   video and the code with the public (e.g., via YouTube and GitHub).
-
-# Note: 
-
-  For the presentation of the experimental results, please present them in
-  the form of tables for easier checking. Please make the presentation of your
-  report clean, sorted, and consistent as much as you can. These would be
-  considered for assessing the presentation of the report.
   
-# 5. Data.
+# 5. Data
 
   (1) The data could be downloaded via this link:
       https://www.dropbox.com/scl/fi/s4wgb8uspaq1bog6tbyby/games.txt?rlkey=gmc0i28bs53mmx
@@ -79,7 +75,7 @@ components of a database management system, storage and indexing.
   (2) The data contains the statistics of NBA teams in 2003 – 2022. The first line in
       each file contains headers that describe what is in each column.
       
-# 6. Submission policy.
+# 6. Submission policy
 
   (1) All submissions should be uploaded to NTULearn (a submission slot shall be
       created later on).
@@ -88,3 +84,10 @@ components of a database management system, storage and indexing.
   (3) It is not allowed to copy or refer to public code repositories. Strict
       plagiarism will be conducted. Any found plagiarism will mean a failing
       grade and be subject to further disciplinary actions.
+
+# Note on Presentation
+</div>
+  For the presentation of the experimental results, please present them in
+  the form of tables for easier checking. Please make the presentation of your
+  report clean, sorted, and consistent as much as you can. These would be
+  considered for assessing the presentation of the report.
