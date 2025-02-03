@@ -73,7 +73,7 @@ For the code and video, you need share them via OneDrive or GoogleDrive URLs and
 
 # 5. Data
 <div align="justify">
-  (1) The data could be downloaded via this link: https://www.dropbox.com/scl/fi/s4wgb8uspaq1bog6tbyby/games.txt?rlkey=gmc0i28bs53mmxovcewpc4mlx&dl=0
+  (1) The data could be downloaded via this link: https://www.dropbox.com/scl/fi/s4wgb8uspaq1bog6tbyby/games.txt?rlkey=gmc0i28bs53mmxovcewpc4mlx&dl=0.
   
   (2) The data contains the statistics of NBA teams in 2003 – 2022. The first line in each file contains headers that describe what is in each column.
 </div>
