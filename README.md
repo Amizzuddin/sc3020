@@ -10,3 +10,5 @@ This project is done by the following students:
 |4         | Mai Xiwen |
 |5         | Ng Gim long |
 |6         | Amizzuddin Amin Chan |
+
+# Setup Guide
