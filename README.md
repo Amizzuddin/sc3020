@@ -80,7 +80,6 @@ For the code and video, you need share them via OneDrive or GoogleDrive URLs and
 
 # 6. Submission Policy
 <div align="justify">
-  
   (1) All submissions should be uploaded to NTULearn (a submission slot shall be created later on).
   
   (2) Late submissions will be penalized by 5% deduction per day for at most 7 days. Beyond 7 days after the deadline, no submissions will be accepted.
@@ -90,6 +89,6 @@ For the code and video, you need share them via OneDrive or GoogleDrive URLs and
 
 # Note on Presentation
 <div align="justify">
-  For the presentation of the experimental results, please present them in the form of tables for easier checking. Please make the presentation of your report clean, sorted, and consistent as much as you can. These would be considered for assessing the presentation of the report.
+  For the presentation of the experimental results, please present them in the form of tables for easier checking. Please make the presentation of your report is clean, sorted, and consistent as much as you can. These would be considered for assessing the presentation of the report.
   </div>
 
