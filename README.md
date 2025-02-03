@@ -63,6 +63,7 @@ This project is to design and implement the following two components of a databa
       • Demonstration of the execution processes in Task 1, 2, and 3;
       
   (3) Source code:
+  
       • You must attach an installation guide to ensure that your code can be run successfully. You will not receive any credit if your code fails to run.
 </div>
 
