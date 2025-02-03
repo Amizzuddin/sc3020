@@ -1,4 +1,4 @@
-# SC3020 - Database System Principles
+# SC3020 - Database System Principles (Project 1)
 
 # 1. Introduction
 
@@ -41,10 +41,10 @@ This project is to design and implement the following two components of a databa
       • The number of data blocks that would be accessed by a brute-force linear scan method (i.e., it scans the data blocks one by one) and its running time (for comparison)
 </div>
  
-# Project 1 Deadline
+# Deadline
 
 <div align="justify">
-  Due: 5PM 11 March 2025 (Tue)
+  Due: 5PM 11 March 2025 (Tuesday)
 </div>
 
 # 3. Materials to submit include
