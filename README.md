@@ -80,6 +80,7 @@ For the code and video, you need share them via OneDrive or GoogleDrive URLs and
 
 # 6. Submission Policy
 <div align="justify">
+  
   (1) All submissions should be uploaded to NTULearn (a submission slot shall be created later on).
   
   (2) Late submissions will be penalized by 5% deduction per day for at most 7 days. Beyond 7 days after the deadline, no submissions will be accepted.
