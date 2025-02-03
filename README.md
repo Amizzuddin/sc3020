@@ -3,6 +3,7 @@
 # 1. Introduction
 
 <div align="justify">
+  
 This project is to design and implement the following two components of a database management system, storage and indexing.
 
   (1) For the storage component, the following settings are assumed.
