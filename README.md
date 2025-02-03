@@ -20,6 +20,7 @@ This project is to design and implement the following two components of a databa
 <div align="justify">
   
   (1) Task 1: Design and implement the storage component based on the settings described in Part 1 and store the data (which is about NBA games and will be described in Part 4).
+  
       • Describe the content of a record, a block, and a database file; and
       • Report the following statistics: the size of a record; the number of records; the number of records stored in a block; the number of blocks for storing the data;
       
