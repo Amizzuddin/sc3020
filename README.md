@@ -8,13 +8,11 @@ This project is to design and implement the following two
 components of a database management system, storage and indexing.
 
   (1) For the storage component, the following settings are assumed.
-      • the data is stored on disk; you need use some I/O functions (e.g., those
-        provided in C/C++/Java/C#) to access the disk; and
+      • the data is stored on disk; you need use some I/O functions (e.g., those provided in C/C++/Java/C#) to access the disk; and
       • you should also figure out the block size setting of your computer;
   (2) For the indexing component, the following settings are assumed.
       • a B+ tree is used; the B+ tree should be stored on disk; and
-      • for building the B+ tree, you can use either the method of iteratively
-        inserting the records OR the bulk loading method;
+      • for building the B+ tree, you can use either the method of iteratively inserting the records OR the bulk loading method;
         
 <div style="text-align:justify;">
   
