@@ -88,9 +88,11 @@ components of a database management system, storage and indexing.
       grade and be subject to further disciplinary actions.
 
 # Note on Presentation
-</div>
-</div>
+
   For the presentation of the experimental results, please present them in
   the form of tables for easier checking. Please make the presentation of your
   report clean, sorted, and consistent as much as you can. These would be
   considered for assessing the presentation of the report.
+  
+</div>
+</div>
