@@ -68,7 +68,7 @@ This project is to design and implement the following two components of a databa
 
 # 4. Submission
 <div align="justify">
-For the code and video, you need share them via OneDrive or GoogleDrive URLs and include the URLs on the first page of the report. Make sure you grant the users with the URLs the access permission and do NOT share the video and the code with the public (e.g., via YouTube and GitHub).
+For the code and video, you need to share them via OneDrive or GoogleDrive URLs and include the URLs on the first page of the report. Make sure you grant the users with the URLs the access permission and do NOT share the video and the code with the public (e.g., via YouTube and GitHub).
 </div>
 
 # 5. Data
