@@ -42,6 +42,8 @@ components of a database management system, storage and indexing.
         would be accessed by a brute-force linear scan method (i.e., it scans
         the data blocks one by one) and its running time (for comparison)
 
+</div>
+
 # Project 1 Deadline
 
   Due: 5PM 11 March 2025 (Tue)
