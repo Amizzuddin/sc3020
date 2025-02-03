@@ -54,7 +54,7 @@ This project is to design and implement the following two components of a databa
   (1) A report (at most 20 pages long) including:
   
       • Design of the storage component and the B+ tree component. It is suggested to use some figures to illustrate the designs.
-      • Results of the tasks in Part 2;
+      • Results of the tasks in Part 2; and
       • The contribution of each group member (presented at the first page of the report);
         
   (2) A video (at most 10 mins long) covering:
