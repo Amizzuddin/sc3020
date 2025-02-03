@@ -17,6 +17,7 @@ components of a database management system, storage and indexing.
         inserting the records OR the bulk loading method;
         
 <div style="text-align:justify;">
+  
 # 2. Implementation and Experiments
 
   (1) Task 1: Design and implement the storage component based on the
