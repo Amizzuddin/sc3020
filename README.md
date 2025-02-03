@@ -6,12 +6,12 @@
   
 This project is to design and implement the following two components of a database management system, storage and indexing.
 
-  (1) For the storage component, the following settings are assumed.
+  (1) For the storage component, the following settings are assumed:
   
       • the data is stored on disk; you need use some I/O functions (e.g., those provided in C/C++/Java/C#) to access the disk; and
       • you should also figure out the block size setting of your computer;
       
-  (2) For the indexing component, the following settings are assumed.
+  (2) For the indexing component, the following settings are assumed:
   
       • a B+ tree is used; the B+ tree should be stored on disk; and
       • for building the B+ tree, you can use either the method of iteratively inserting the records OR the bulk loading method;
@@ -21,18 +21,18 @@ This project is to design and implement the following two components of a databa
 
 <div align="justify">
   
-  (1) Task 1: Design and implement the storage component based on the settings described in Part 1 and store the data (which is about NBA games and will be described in Part 4).
+  (1) Task 1: Design and implement the storage component based on the settings described in Part 1 and store the data (which is about NBA games and will be described in Part 4):
   
       • Describe the content of a record, a block, and a database file; and
       • Report the following statistics: the size of a record; the number of records; the number of records stored in a block; the number of blocks for storing the data;
       
-  (2) Task 2: Design and implement the indexing component based on the settings described in Part 1 and build a B+ tree on the data described in Task 1 with the attribute "FG_PCT_home" as the key.
+  (2) Task 2: Design and implement the indexing component based on the settings described in Part 1 and build a B+ tree on the data described in Task 1 with the attribute "FG_PCT_home" as the key:
   
       • Report the following statistics: the parameter n of the B+ tree; 
       • The number of nodes of the B+ tree; the number of levels of the B+ tree; and 
       • The content of the root node (only the keys);
       
-  (3) Task 3: Search those movies with the attribute “FG_PCT_home” from 0.6 to 0.9 (both inclusively) using the B+ tree.
+  (3) Task 3: Search those movies with the attribute “FG_PCT_home” from 0.6 to 0.9 (both inclusively) using the B+ tree:
   
       • Report the following statistics: the number of index nodes the process accesses; 
       • The number of data blocks the process accesses; 
@@ -76,7 +76,7 @@ For the code and video, you need to share them via OneDrive or GoogleDrive URLs 
 <div align="justify">
   (1) The data could be downloaded via this link: https://www.dropbox.com/scl/fi/s4wgb8uspaq1bog6tbyby/games.txt?rlkey=gmc0i28bs53mmxovcewpc4mlx&dl=0.
 
-  (2) The data contains the statistics of NBA teams in 2003 – 2022. The first line in each file contains headers that describe what is in each column.
+(2) The data contains the statistics of NBA teams in 2003 – 2022. The first line in each file contains headers that describe what is in each column.
 </div>
 
 # 6. Submission Policy
