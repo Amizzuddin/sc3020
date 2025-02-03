@@ -1,11 +1,11 @@
-<div style="text-align:justify;">
+
 # SC3020
 Database Systems Principles
 
 # 1. Introduction
 
-This project is to design and implement the following two
-components of a database management system, storage and indexing.
+<p style="text-align:justify;">
+This project is to design and implement the following two components of a database management system, storage and indexing.
 
   (1) For the storage component, the following settings are assumed.
       • the data is stored on disk; you need use some I/O functions (e.g., those provided in C/C++/Java/C#) to access the disk; and
@@ -15,7 +15,7 @@ components of a database management system, storage and indexing.
       • a B+ tree is used; the B+ tree should be stored on disk; and
       • for building the B+ tree, you can use either the method of iteratively inserting the records OR the bulk loading method;
         
-<div style="text-align:justify;">
+</p>
   
 # 2. Implementation and Experiments
 
@@ -87,4 +87,4 @@ components of a database management system, storage and indexing.
   report clean, sorted, and consistent as much as you can. These would be
   considered for assessing the presentation of the report.
   
-</div>
+
