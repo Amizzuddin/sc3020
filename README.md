@@ -13,6 +13,7 @@ This project is to design and implement the following two components of a databa
       • a B+ tree is used; the B+ tree should be stored on disk; and
       • for building the B+ tree, you can use either the method of iteratively inserting the records OR the bulk loading method;
  </div>
+ 
 # 2. Implementation and Experiments
 
   (1) Task 1: Design and implement the storage component based on the settings described in Part 1 and store the data (which is about NBA games and will be described in Part 4).
