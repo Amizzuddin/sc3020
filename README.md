@@ -15,7 +15,8 @@ components of a database management system, storage and indexing.
       • a B+ tree is used; the B+ tree should be stored on disk; and
       • for building the B+ tree, you can use either the method of iteratively
         inserting the records OR the bulk loading method;
-    
+        
+<div style="text-align:justify;">
 # 2. Implementation and Experiments
 
   (1) Task 1: Design and implement the storage component based on the
@@ -86,6 +87,7 @@ components of a database management system, storage and indexing.
       grade and be subject to further disciplinary actions.
 
 # Note on Presentation
+</div>
 </div>
   For the presentation of the experimental results, please present them in
   the form of tables for easier checking. Please make the presentation of your
