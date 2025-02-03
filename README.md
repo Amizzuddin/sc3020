@@ -88,7 +88,7 @@ For the code and video, you need to share them via OneDrive or GoogleDrive URLs 
   (3) It is not allowed to copy or refer to public code repositories. Strict plagiarism will be conducted. Any found plagiarism will mean a failing grade and be subject to further disciplinary actions.
 </div>
 
-# Note on Presentation
+# 7. Note on Presentation
 <div align="justify">
   For the presentation of the experimental results, please present them in the form of tables for easier checking. Please make the presentation of your report is clean, sorted, and consistent as much as you can. These would be considered for assessing the presentation of the report.
   </div>
