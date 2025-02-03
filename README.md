@@ -1,4 +1,4 @@
-# SC3020 - Database Systems Principles
+# SC3020 - Database System Principles
 
 # 1. Introduction
 
