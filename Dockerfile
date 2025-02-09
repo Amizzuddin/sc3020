@@ -18,7 +18,12 @@ RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     --mount=target=/var/cache/apt,type=cache,id=apt \
     apt-get install -y --no-install-recommends \
     wget \
-    git
+    git \
+    python3-pip
+
+COPY requirements.txt ./
+RUN --mount=type=cache,id=pip,target=/root/.cache/${REPOSITORY} \
+    python3 -m pip install --upgrade -r requirements.txt
 
 # Copy Workspace into the container
 # COPY workspace /root/workspace

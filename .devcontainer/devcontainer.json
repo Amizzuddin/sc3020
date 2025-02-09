@@ -10,7 +10,10 @@
     "vscode": {
       "extensions": [
         "visualstudioexptteam.vscodeintellicode",
-        "yzhang.markdown-all-in-one"
+        "yzhang.markdown-all-in-one",
+        "GitHub.vscode-github-actions",
+        "ms-python.python",
+        "ms-toolsai.jupyter"
       ]
     }
   }
