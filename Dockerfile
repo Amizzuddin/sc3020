@@ -39,6 +39,7 @@ ARG WORKSPACE
 ARG DISTRO
 
 # Add the build and remove source files
+COPY sc3020_proj1.ipynb ./
 
 ############################################### DEVELOPMENT IMAGE ###############################################
 FROM base AS dev

@@ -12,8 +12,10 @@
         "visualstudioexptteam.vscodeintellicode",
         "yzhang.markdown-all-in-one",
         "GitHub.vscode-github-actions",
+        "donjayamanne.githistory",
         "ms-python.python",
-        "ms-toolsai.jupyter"
+        "ms-toolsai.jupyter",
+        "TakumiI.markdowntable"
       ]
     }
   }

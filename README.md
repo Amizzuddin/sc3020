@@ -12,3 +12,82 @@ This project is done by the following students:
 |6         | Amizzuddin Amin Chan |
 
 # Setup Guide
+There are multiple ways to setup workspace, however only devcontainer setup will be mentioned as to ensure everyone is working on the similar environment
+
+- [SC3020 - Database System Principles (Project 1)](#sc3020---database-system-principles-project-1)
+- [Setup Guide](#setup-guide)
+  - [Prerequisites](#prerequisites)
+  - [Getting things running](#getting-things-running)
+  - [Other Notes](#other-notes)
+
+## Prerequisites
+
+Making assumption that you will be working on Windows OS, You will require to download the following tools to get started
+
+1. [Visual Studio Code](https://code.visualstudio.com/download): IDE that supports devcontainer
+2. [Docker](https://www.docker.com/products/docker-desktop/): Development will be done in devcontainer, The reason for this approach so all of us will be using the same tools and environment.
+3. [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install): For convenience, I strongly recommend that you have WSL2 installed on your windows machine as I am running the same setup as well. This way I can support if you have difficulties in getting things setup. More importantly, this will reduce the headache to setup MS SQL database, GIT related actions and etc.
+
+**NOTE**: If you are working on Linux or MAC, you will not need WSL2 setup
+
+## Getting things running
+
+Once you have the step [above](#prerequisites), you will need to do the following:
+
+1. [Setup Github SSH keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent): This will ne needed for easier git actions such as commit, push and PR
+2. Run/Launch both docker your machine. You dont have to do anything else, Just make sure docker is running cause this step is required to run docker containers on WSL2
+3. Start WSL2, this should  take you to `/home` directory of the Ubuntu terminal (WSL2 only support Ubuntu distros)Clone this repository but the following command
+4. Run the command below:
+   ```
+   git clone git@github.com:Amizzuddin/sc3020.git
+   ```
+   This should create a folder named `sc2006_prject` on your `/home` directory
+5. Now change your directory to the root of the repository by using the following command:
+
+   ```
+   cd ~/sc3020
+   ```
+6. Ensure you are at the right directory, you can execute the following command:
+
+   ```
+   pwd
+   ```
+
+   you should have something like `/home/<username>/sc3020` unless you place the repository some other directory this will be different from the provided example
+7. Next, pull the image, Run the following command:
+
+   ```
+   ./run pull dev
+   ```
+8. Once build image is successful, when you run the following command:
+
+   ```
+   docker images 
+   ```
+
+   you should have the following printout:
+
+   ```
+    REPOSITORY                               TAG       IMAGE ID       CREATED             SIZE
+    amizzuddin/sc3020_dev                    0.0.2     3fb35719278e   14 minutes ago      380MB
+    sc3020_dev                               0.0.2     7275d66226dc   22 minutes ago      326MB
+    devcontainer_template_dev                0.0.1     cdf9efd90128   About an hour ago   143MB
+   ```
+
+   **NOTE**: Running this script will build both Development and Production image. I understand it is not a smart way to build both image when Production is not ready but let it be this way for now.
+   REMARKS: If you have issue and not sure how to go about, DO NOT HESITATE to contact me. Please do it over teams cause I can at least see your screen
+
+9. Run VSCode by the following command:
+
+   ```
+   code .
+   ```
+
+11. Now proceed to run the VScode in devcontainer mode. Refer the below image for more guide:
+   ![Devcontainer Guide](/media/DevcontainerGuide.gif)
+
+12. You should be good for develoment now
+
+## Other Notes
+
+If you have any problems with github, Dont hesistate to contact me. make a habbit to do small commit and push cause this will keep a record of your changes on server which is safer than placing them on your local machine. Once your code lost there is no way to retrieve it if you leave it on local machine
