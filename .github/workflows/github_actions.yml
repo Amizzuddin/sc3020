@@ -2,7 +2,7 @@ name: Continuos Integration and Continuos Deployment (CI/CD)
 on:
   push:
     branches:
-      - main
+      - '**'
   # pull_request:
   #   branches:
   #     - '**'

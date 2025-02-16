@@ -1,0 +1,6 @@
+services:
+
+  production:
+    extends:
+      file: common_compose.yml
+      service: common

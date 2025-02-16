@@ -1,0 +1,16 @@
+# NOTE: Need to split `prod` and `dev` due to vscode devcontainer unable to work with multi services of same image
+services:
+
+  development:
+    network_mode: "host"
+    extends:
+      file: common_compose.yml
+      service: common
+    environment:
+      REPOSITORY: ${REPOSITORY}
+    volumes:
+      - /usr/local/share/ca-certificates:/usr/local/share/ca-certificates
+      - /etc/ssl/certs:/etc/ssl/certs
+      - $HOME/.ssh:/root/.ssh
+      - $HOME/.gitconfig:/etc/.gitconfig
+      - ../:/root/${REPOSITORY}

@@ -1,9 +1,12 @@
 ARG REPOSITORY
 ARG ROOT_DIRECTORY=/root
 ARG WORKSPACE=${ROOT_DIRECTORY}/${REPOSITORY}
-ARG DISTRO=humble
 ############################################### BASE IMAGE ###############################################
 FROM ubuntu:22.04 AS base
+ARG REPOSITORY
+ARG WORKSPACE
+
+ENV DEBIAN_FRONTEND=noninteractive
 
 SHELL ["/bin/bash", "-c"]
 
@@ -33,27 +36,32 @@ RUN echo "source /usr/share/bash-completion/completions/git" >> ~/.bashrc
 
 ############################################### PRODUCTION IMAGE ###############################################
 FROM base AS prod
-ARG REPOSITORY
-ARG ROOT_DIRECTORY
 ARG WORKSPACE
-ARG DISTRO
+
+EXPOSE 8888
+
+WORKDIR ${WORKSPACE}
 
 # Add the build and remove source files
 COPY sc3020_proj1.ipynb ./
+COPY games.txt ./
+ENTRYPOINT [ "jupyter", "notebook", "--ip", "0.0.0.0", "--port", "8888","--allow-root" ]
 
 ############################################### DEVELOPMENT IMAGE ###############################################
 FROM base AS dev
-ARG REPOSITORY
-ARG ROOT_DIRECTORY
 ARG WORKSPACE
-ARG DISTRO
+
+WORKDIR ${WORKSPACE}
 
 # additional thing needed but should not be in production
-
 RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     --mount=target=/var/cache/apt,type=cache,id=apt \
-    apt-get install -y --no-install-recommends \
-    ssh
+    apt-get update && apt-get install -y --no-install-recommends \
+    ssh \
+    cmake \
+    make \
+    build-essential \
+    postgresql
 
 # Set this for podman devcontainer mounting source code folder from host
 # otherwise there is warning dubious ownership

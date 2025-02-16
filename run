@@ -48,6 +48,7 @@ print_help() {
     echo -e "  ${CYAN}build${NO_COLOR}    Build container image"
     echo -e "  ${CYAN}push${NO_COLOR}     Push to registry"
     echo -e "  ${CYAN}pull${NO_COLOR}     Pull from registry"
+    echo -e "  ${CYAN}test${NO_COLOR}     Test image (valid for [target] prod)"
     echo -e "Available ${YELLOW}[target]${NO_COLOR}"
     echo -e "  ${CYAN}dev${NO_COLOR}      Devcontainer"
     echo -e "  ${CYAN}prod${NO_COLOR}     Production"
@@ -75,11 +76,11 @@ check_command() {
         echo -e "${RED}ERROR! Unknown 'target'${NO_COLOR}"
         print_help $RUN
     fi
-
     
     case $COMMAND in
         INIT)
             COMMAND_FUNCTION=""
+            git submodule update --init --recursive
             # COMMAND_FUNCTION="init_command"
             # To ensure `execute_command()` does not process `init_command`
             # since all commands requires to invoke `init_command`
@@ -93,6 +94,13 @@ check_command() {
         PULL)
             COMMAND_FUNCTION="pull_command"
             ;;
+        TEST)
+            if [ $TARGET != "PROD" ]; then
+                echo -e "${RED}ERROR! Test Command valid for 'prod' target${NO_COLOR}"
+                exit 1
+            fi
+            COMMAND_FUNCTION="test_command"
+            ;;
         *)
             print_help $RUN
             ;;
@@ -103,7 +111,7 @@ check_command() {
 }
 
 execute_command(){
-    # Exit when command is empty, example `init_command` has COMMAND_CUNTION=""
+    # Exit when command is empty, example `init_command` has COMMAND_FUNCTION=""
     if [ -z ${COMMAND_FUNCTION} ]; then
         exit
     fi
@@ -171,10 +179,16 @@ pull_command() {
     execute_and_validate_docker_compose_command $PULL_COMMAND
 
     # Tagging to remove the registry ip address prefix
-    docker tag ${REGISTRY_IMAGE} ${IMAGE_TAG} && docker rmi ${REGISTRY_IMAGE}
-    if [  $? -ne 0 ]; then
-        echo -e "${RED}Failed to retag '${COMPONENT}' image ${NO_COLOR}"
-    fi
+    # docker tag ${REGISTRY_IMAGE} ${IMAGE_TAG} && docker rmi ${REGISTRY_IMAGE}
+    # if [  $? -ne 0 ]; then
+    #     echo -e "${RED}Failed to retag '${COMPONENT}' image ${NO_COLOR}"
+    # fi
+}
+
+test_command() {
+    local TEST_COMMAND="docker-compose --file ${COMPOSES_DIRECTORY}/prod_compose.yml up -d production"
+    # docker run --rm -p 8888:8888 --name $IMAGE $REGISTRY_IMAGE
+    execute_and_validate_docker_compose_command $TEST_COMMAND
 }
 
 execute_and_validate_docker_compose_command(){

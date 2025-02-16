@@ -1,11 +1,11 @@
 {
-  "dockerComposeFile": "../composes/container_compose.yml",
-  "service": "generic",
-  "runServices": ["generic"],
+  "dockerComposeFile": "../composes/dev_compose.yml",
+  "service": "development",
+  "runServices": ["development"],
   "remoteUser": "root",
   "workspaceFolder": "/root/${localWorkspaceFolderBasename}",
   "initializeCommand": "./run init dev",
-  // "postStartCommand": ".devcontainer/post_start_command.sh",
+  "postStartCommand": ".devcontainer/post_start_command.sh",
   "customizations": {
     "vscode": {
       "extensions": [
