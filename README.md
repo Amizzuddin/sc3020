@@ -22,21 +22,21 @@ There are multiple ways to setup workspace, however only devcontainer setup will
 
 ## Prerequisites
 
-Making assumption that you will be working on Windows OS, You will require to download the following tools to get started
+Making assumption that you will be working on Windows OS, You are required to download the following tools to get started
 
 1. [Visual Studio Code](https://code.visualstudio.com/download): IDE that supports devcontainer
-2. [Docker](https://www.docker.com/products/docker-desktop/): Development will be done in devcontainer, The reason for this approach so all of us will be using the same tools and environment.
-3. [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install): For convenience, I strongly recommend that you have WSL2 installed on your windows machine as I am running the same setup as well. This way I can support if you have difficulties in getting things setup. More importantly, this will reduce the headache to setup MS SQL database, GIT related actions and etc.
+2. [Docker](https://www.docker.com/products/docker-desktop/): Development will be done in devcontainer. The reason for this approach is to synchronize all users to use the same tools and environment.
+3. [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install): For convenience, I strongly recommend that you have WSL2 installed on your windows machine as I am running the same setup as well. This way I can support if you have difficulties in getting things setup. More importantly, this will reduce the time needed to setup MS SQL database, GIT related actions and etc.
 
 **NOTE**: If you are working on Linux or MAC, you will not need WSL2 setup
 
 ## Getting things running
 
-Once you have the step [above](#prerequisites), you will need to do the following:
+Once you have the steps [above](#prerequisites), you will need to do the following:
 
-1. [Setup Github SSH keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent): This will ne needed for easier git actions such as commit, push and PR
-2. Run/Launch both docker your machine. You dont have to do anything else, Just make sure docker is running cause this step is required to run docker containers on WSL2
-3. Start WSL2, this should  take you to `/home` directory of the Ubuntu terminal (WSL2 only support Ubuntu distros)Clone this repository but the following command
+1. [Setup Github SSH keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent): This is needed for easier git actions such as commit, push and PR
+2. Launch docker on your machine. You dont have to do anything else, Just make sure docker is running cause this step is required to run docker containers on WSL2
+3. Start WSL2, this should  take you to `/home` directory of the Ubuntu terminal (WSL2 only support Ubuntu distros) Clone this repository and input the following command
 4. Run the command below:
    ```
    git clone git@github.com:Amizzuddin/sc3020.git
@@ -75,7 +75,7 @@ Once you have the step [above](#prerequisites), you will need to do the followin
    ```
 
    **NOTE**: Running this script will build both Development and Production image. I understand it is not a smart way to build both image when Production is not ready but let it be this way for now.
-   REMARKS: If you have issue and not sure how to go about, DO NOT HESITATE to contact me. Please do it over teams cause I can at least see your screen
+   REMARKS: If you have issue and not sure how to go about, DO NOT HESITATE to contact me. Please do it over teams because I can  see your screen.
 
 9. Run VSCode by the following command:
 
@@ -86,7 +86,7 @@ Once you have the step [above](#prerequisites), you will need to do the followin
 11. Now proceed to run the VScode in devcontainer mode. Refer the below image for more guide:
    ![Devcontainer Guide](/media/DevcontainerGuide.gif)
 
-12. You should be good for develoment now
+12. You should be good for development now
 
 ## Other Notes
 
