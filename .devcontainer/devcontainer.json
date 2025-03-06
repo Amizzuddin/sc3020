@@ -2,12 +2,8 @@
   "dockerComposeFile": "../composes/dev_compose.yml",
   "service": "development",
   "runServices": ["development"],
-  // "remoteUser": "postgres",
-  // "workspaceFolder": "/home/postgres/${localWorkspaceFolderBasename}",
   "remoteUser": "root",
   "workspaceFolder": "/root/${localWorkspaceFolderBasename}",
-  // "workspaceFolder": "/${localWorkspaceFolderBasename}",
-  // "workspaceFolder": "/development/${localWorkspaceFolderBasename}",
   "initializeCommand": "./run init dev",
   "postStartCommand": ".devcontainer/post_start_command.sh",
   "customizations": {
