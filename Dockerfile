@@ -12,27 +12,20 @@ SHELL ["/bin/bash", "-c"]
 
 # UPDATE and UPGRADE related
 # using RUN cache to speed up and prevent fetch all of your packages from the internet each time
-RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
-    --mount=target=/var/cache/apt,type=cache,id=apt \
-    apt-get update
+# RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
+#     --mount=target=/var/cache/apt,type=cache,id=apt \
+    
 
 # APT PACKAGES related
 RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     --mount=target=/var/cache/apt,type=cache,id=apt \
-    apt-get install -y --no-install-recommends \
-    wget \
-    git \
+    apt-get update && apt-get install -y --no-install-recommends \
     python3-pip
+    # wget \
 
 COPY requirements.txt ./
 RUN --mount=type=cache,id=pip,target=/root/.cache/${REPOSITORY} \
     python3 -m pip install --upgrade -r requirements.txt
-
-# Copy Workspace into the container
-# COPY workspace /root/workspace
-
-# Add Git autocompletion
-RUN echo "source /usr/share/bash-completion/completions/git" >> ~/.bashrc
 
 ############################################### PRODUCTION IMAGE ###############################################
 FROM base AS prod
@@ -60,9 +53,12 @@ RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     ssh \
     cmake \
     make \
-    build-essential \
-    postgresql
+    build-essential\
+    git
 
 # Set this for podman devcontainer mounting source code folder from host
 # otherwise there is warning dubious ownership
 RUN git config --global --add safe.directory "*"
+
+# Add Git autocompletion
+RUN echo "source /usr/share/bash-completion/completions/git" >> ~/.bashrc
