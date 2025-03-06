@@ -1,0 +1,36 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "presentation": {
+        "panel": "dedicated",
+        "showReuseMessage": true,
+        "clear": true
+    },
+    "problemMatcher":[],
+    "tasks": [
+        {
+            "label": "Execute External Puyanfi/Project1",
+            "type": "shell",
+            "command": "./project1",
+            "options": {
+                "cwd": "${workspaceFolder}/external/reference_1/project1/build"
+            }
+        },
+        {
+            "label": "Execute External Puyanfi/Project2",
+            "type": "shell",
+            "command": "python3",
+            "args": [
+                "project.py"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/external/reference_1/project2/src/sc3020",
+                "env": {
+                    "PYTHONPATH": "${workspaceFolder}/external/reference_1/project2/src",
+                    "HF_HOME": "/var/lib/postgresql"
+                }
+            }
+        },
+    ],
+}

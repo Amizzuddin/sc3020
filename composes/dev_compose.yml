@@ -1,0 +1,40 @@
+# NOTE: Need to split `prod` and `dev` due to vscode devcontainer unable to work with multi services of same image
+services:
+
+  development:
+    network_mode: "host"
+    extends:
+      file: common_compose.yml
+      service: common
+    depends_on:
+      - postgres
+    environment:
+      REPOSITORY: ${REPOSITORY}
+    volumes:
+      # NOTE: Share docker instace
+      # - /usr/bin/docker:/usr/bin/docker 
+      # - /var/run/docker.sock:/var/run/docker.sock
+      - postgres:/var/lib/postgresql
+      - /usr/local/share/ca-certificates:/usr/local/share/ca-certificates
+      - /etc/ssl/certs:/etc/ssl/certs
+      - $HOME/.ssh:/postgres/.ssh
+      - $HOME/.gitconfig:/etc/.gitconfig
+      - ../:/root/${REPOSITORY}
+
+  postgres:
+    image: postgres
+    container_name: postgresql
+    restart: unless-stopped
+    volumes:
+      - postgres:/var/lib/postgresql
+      # Initialize Database
+      - ../.devcontainer/initialization/init.sql:/docker-entrypoint-initdb.d/init.sql
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: sc3020
+    ports:
+      - 5432:5432
+
+# Sharing mount between 2 containers
+volumes:
+  postgres:
