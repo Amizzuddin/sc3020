@@ -12,9 +12,13 @@ services:
       REPOSITORY: ${REPOSITORY}
     volumes:
       # NOTE: Share docker instace
-      # - /usr/bin/docker:/usr/bin/docker 
-      # - /var/run/docker.sock:/var/run/docker.sock
+      - /usr/bin/docker:/usr/bin/docker 
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /usr/bin/docker-compose:/usr/bin/docker-compose
+      - /usr/share/bash-completion/completions/docker:/usr/share/bash-completion/completions/docker
+      # NOTE: Share valoume mount among containers
       - postgres:/var/lib/postgresql
+      # NOTE: Other development dependencies
       - /usr/local/share/ca-certificates:/usr/local/share/ca-certificates
       - /etc/ssl/certs:/etc/ssl/certs
       - $HOME/.ssh:/postgres/.ssh
@@ -26,6 +30,7 @@ services:
     container_name: postgresql
     restart: unless-stopped
     volumes:
+      # NOTE: Share valoume mount among containers
       - postgres:/var/lib/postgresql
       # Initialize Database
       - ../.devcontainer/initialization/init.sql:/docker-entrypoint-initdb.d/init.sql
@@ -35,6 +40,6 @@ services:
     ports:
       - 5432:5432
 
-# Sharing mount between 2 containers
+# NOTE: Share valoume mount among containers
 volumes:
   postgres:

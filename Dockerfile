@@ -36,8 +36,8 @@ EXPOSE 8888
 WORKDIR ${WORKSPACE}
 
 # Add the build and remove source files
-COPY sc3020_proj1.ipynb ./
-COPY games.txt ./
+COPY assignments/project1/sc3020_proj1.ipynb ./assignments/project1/
+COPY assignments/project1/games.txt ./assignments/project1/
 ENTRYPOINT [ "jupyter", "notebook", "--ip", "0.0.0.0", "--port", "8888","--allow-root" ]
 
 ############################################### DEVELOPMENT IMAGE ###############################################
@@ -62,3 +62,6 @@ RUN git config --global --add safe.directory "*"
 
 # Add Git autocompletion
 RUN echo "source /usr/share/bash-completion/completions/git" >> ~/.bashrc
+
+# Add Docker autocompletion (NOTE: This requires that host have installed docker)
+RUN echo "source /usr/share/bash-completion/completions/docker" >> ~/.bashrc
