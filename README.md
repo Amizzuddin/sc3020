@@ -117,9 +117,15 @@ All Demo will be based using `docker desktop` apllication. Although you still ca
 ## Project 1
 
 ### Links
-- [Report](https://entuedu-my.sharepoint.com/:w:/r/personal/wkeong001_e_ntu_edu_sg/Documents/SC3020%20-%20Database%20System%20Principles/SC3020_Database%20System%20Principles%20_Assignment%201%20Report_Group%202.docx?d=w7da2a83028d348bba542eb0ed95282d6&csf=1&web=1&e=WYd35K)
-- [User Guide](https://entuedu-my.sharepoint.com/:w:/r/personal/wkeong001_e_ntu_edu_sg/Documents/SC3020%20-%20Database%20System%20Principles/SC3020_Database%20System%20Principles%20_Assignment%201%20Report_Group%202.docx?d=w7da2a83028d348bba542eb0ed95282d6&csf=1&web=1&e=WYd35K)
-- [Presentation Slides](https://www.canva.com/design/DAGe9bOFWbA/EtOJdGF34b-pVbzC86MO7A/edit?utm_content=DAGe9bOFWbA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+- Report
+  - [True copy](https://entuedu-my.sharepoint.com/:w:/r/personal/wkeong001_e_ntu_edu_sg/Documents/SC3020%20-%20Database%20System%20Principles/SC3020_Database%20System%20Principles%20_Assignment%201%20Report_Group%202.docx?d=w53edf00976eb4eb29cf379a13689b378&csf=1&web=1&e=tY0fAM)
+  - [PDF copy](/assignments/project1/SC3020_Database%20System%20Principles%20_Assignment%201%20Report_Group%202.pdf)
+- User Guide
+  - [True copy](https://entuedu-my.sharepoint.com/:w:/r/personal/wkeong001_e_ntu_edu_sg/Documents/SC3020%20-%20Database%20System%20Principles/SC3020_Project%201_UserGuide_Group%202.docx?d=wbb8f77dc514d412c99ea9f4d3db73a0c&csf=1&web=1&e=ceeoO9)
+  - [PDF copy](/assignments/project1/SC3020_Project%201_UserGuide_Group%202.pdf)
+- Presentation slides
+  - [True copy](https://www.canva.com/design/DAGe9bOFWbA/EtOJdGF34b-pVbzC86MO7A/edit?utm_content=DAGe9bOFWbA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+  - [PDF copy](/assignments/project1/SC3020%20Project%201%20Presentation.pdf)
 
 ### Demo
 ![Demo Project 1 Guide](/media/Project1Demo.gif)
