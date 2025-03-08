@@ -14,6 +14,8 @@ services:
       # NOTE: Share docker instace
       - /usr/bin/docker:/usr/bin/docker 
       - /var/run/docker.sock:/var/run/docker.sock
+      - /usr/bin/docker-compose:/usr/bin/docker-compose
+      - /usr/share/bash-completion/completions/docker:/usr/share/bash-completion/completions/docker
       # NOTE: Share valoume mount among containers
       - postgres:/var/lib/postgresql
       # NOTE: Other development dependencies

@@ -62,3 +62,6 @@ RUN git config --global --add safe.directory "*"
 
 # Add Git autocompletion
 RUN echo "source /usr/share/bash-completion/completions/git" >> ~/.bashrc
+
+# Add Docker autocompletion (NOTE: This requires that host have installed docker)
+RUN echo "source /usr/share/bash-completion/completions/docker" >> ~/.bashrc
