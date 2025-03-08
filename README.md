@@ -11,21 +11,27 @@ This project is done by the following students:
 |5         | Ng Gim long |
 |6         | Amizzuddin Amin Chan |
 
-# Setup Guide
+- [SC3020 - Database System Principles (Project 1)](#sc3020---database-system-principles-project-1)
+- [Development](#development)
+  - [Setup Guide](#setup-guide)
+    - [Prerequisites](#prerequisites)
+    - [Getting things running](#getting-things-running)
+    - [Other Notes](#other-notes)
+  - [Execute External Reference Project](#execute-external-reference-project)
+    - [Sample Project 1](#sample-project-1)
+    - [Sample Project 2](#sample-project-2)
+- [Projects submission info](#projects-submission-info)
+  - [Project 1](#project-1)
+    - [Links](#links)
+    - [Demo](#demo)
+  - [Project 2](#project-2)
+
+# Development
+
+## Setup Guide
 There are multiple ways to setup workspace, however only devcontainer setup will be mentioned as to ensure everyone is working on the similar environment
 
-- [SC3020 - Database System Principles (Project 1)](#sc3020---database-system-principles-project-1)
-- [Setup Guide](#setup-guide)
-  - [Prerequisites](#prerequisites)
-  - [Getting things running](#getting-things-running)
-  - [Other Notes](#other-notes)
-- [Execute External Reference Project](#execute-external-reference-project)
-  - [Sample Project 1](#sample-project-1)
-  - [Sample Project 2](#sample-project-2)
-- [Executing Demo code](#executing-demo-code)
-  - [Project 1](#project-1)
-
-## Prerequisites
+### Prerequisites
 
 Making assumption that you will be working on Windows OS, You are required to download the following tools to get started
 
@@ -35,7 +41,7 @@ Making assumption that you will be working on Windows OS, You are required to do
 
 **NOTE**: If you are working on Linux or MAC, you will not need WSL2 setup
 
-## Getting things running
+### Getting things running
 
 Once you have the steps [above](#prerequisites), you will need to do the following:
 
@@ -88,24 +94,35 @@ Once you have the steps [above](#prerequisites), you will need to do the followi
    code .
    ```
 
-11. Now proceed to run the VScode in devcontainer mode. Refer the below image for more guide:
+11. Now proceed to run the VScode in devcontainer mode. Refer the below image for more guide:  
    ![Devcontainer Guide](/media/DevcontainerGuide.gif)
 
 12. You should be good for development now
 
-## Other Notes
+### Other Notes
 If you have any problems with github, Dont hesistate to contact me. make a habbit to do small commit and push cause this will keep a record of your changes on server which is safer than placing them on your local machine. Once your code lost there is no way to retrieve it if you leave it on local machine
 
-# Execute External Reference Project
+## Execute External Reference Project
 Execution of External reference project is **ONLY** available in `devcontainer` mode. The reason for this is to prevent sample code "leak" to actual demo code meant for submission. This idea of having the sample project into the devcontainer to provide a benchmark. 
 
-## Sample Project 1
+### Sample Project 1
 ![Sample Project 1 Guide](/media/ExternalSampleProject1.gif)
 
-## Sample Project 2
+### Sample Project 2
 ![Sample Project 2 Guide](/media/ExternalSampleProject2.gif)
 
-# Executing Demo code
+# Projects submission info
 All Demo will be based using `docker desktop` apllication. Although you still can launch using using command line on `powershell` and `wsl2`. This provided you are familiar with command line. 
+
 ## Project 1
+
+### Links
+- [Report](https://entuedu-my.sharepoint.com/:w:/r/personal/wkeong001_e_ntu_edu_sg/Documents/SC3020%20-%20Database%20System%20Principles/SC3020_Database%20System%20Principles%20_Assignment%201%20Report_Group%202.docx?d=w7da2a83028d348bba542eb0ed95282d6&csf=1&web=1&e=WYd35K)
+- [User Guide](https://entuedu-my.sharepoint.com/:w:/r/personal/wkeong001_e_ntu_edu_sg/Documents/SC3020%20-%20Database%20System%20Principles/SC3020_Database%20System%20Principles%20_Assignment%201%20Report_Group%202.docx?d=w7da2a83028d348bba542eb0ed95282d6&csf=1&web=1&e=WYd35K)
+- [Presentation Slides](https://www.canva.com/design/DAGe9bOFWbA/EtOJdGF34b-pVbzC86MO7A/edit?utm_content=DAGe9bOFWbA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
+### Demo
 ![Demo Project 1 Guide](/media/Project1Demo.gif)
+
+## Project 2
+To be update
