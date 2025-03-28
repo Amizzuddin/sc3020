@@ -1,0 +1,9 @@
+digraph {
+	graph [bgcolor=white rankdir=BT]
+	node [color=black fillcolor=white style=filled]
+	1721056577896579806 [label="Gather (Cost: 4670.85)" fillcolor=orange shape=box]
+	2995513484390057760 [label="Seq Scan (Cost: 4068.75)
+Relation Name: customer" fillcolor=red shape=box]
+	2995513484390057760 -> 1721056577896579806
+	node [shape=box]
+}

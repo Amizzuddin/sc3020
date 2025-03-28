@@ -1,0 +1,15 @@
+digraph {
+	graph [bgcolor=white rankdir=BT]
+	node [color=black fillcolor=white style=filled]
+	8208760888198256720 [label="Aggregate (Cost: 5538.90)" fillcolor=blue shape=box]
+	-7995058974477717610 [label="Gather Merge (Cost: 5538.80)" fillcolor=orange shape=box]
+	-7995058974477717610 -> 8208760888198256720
+	-8621543498679479808 [label="Sort (Cost: 4537.62)" fillcolor=green shape=box]
+	-8621543498679479808 -> -7995058974477717610
+	-1278599033916355909 [label="Aggregate (Cost: 4537.55)" fillcolor=blue shape=box]
+	-1278599033916355909 -> -8621543498679479808
+	-6216837957032755294 [label="Seq Scan (Cost: 4225.00)
+Relation Name: customer" fillcolor=red shape=box]
+	-6216837957032755294 -> -1278599033916355909
+	node [shape=box]
+}
