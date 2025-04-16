@@ -20,8 +20,9 @@ SHELL ["/bin/bash", "-c"]
 RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     --mount=target=/var/cache/apt,type=cache,id=apt \
     apt-get update && apt-get install -y --no-install-recommends \
-    python3-pip
-    # wget \
+    python3-pip \
+    pgadmin4 \
+    graphviz
 
 COPY requirements.txt ./
 RUN --mount=type=cache,id=pip,target=/root/.cache/${REPOSITORY} \

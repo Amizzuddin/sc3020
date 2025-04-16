@@ -14,3 +14,15 @@ numpy
 tqdm
 typing
 uvicorn
+psycopg2-binary==2.9.5
+sql_metadata
+tk
+ttkbootstrap
+sqlparse
+pyodbc
+graphviz
+mo_sql_parsing
+deepdiff
+Pillow==9.5.0
+psycopg2==2.9.5
+psycopg2_binary==2.9.5
