@@ -1,3 +1,6 @@
 [submodule "external/reference_1"]
 	path = external/reference_1
 	url = https://github.com/pufanyi/SC3020-Projects.git
+[submodule "external/reference_2"]
+	path = external/reference_2
+	url = https://github.com/Chihui8199/CZ4031-Project-2.git
