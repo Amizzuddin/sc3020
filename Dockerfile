@@ -54,7 +54,7 @@ RUN ln -s /usr/pgadmin4/bin/pgadmin4 /usr/local/bin/pgadmin4
 
 # tpch_kit related
 COPY external/tpch_kit ${TPCH_KIT_DIRECTORY}
-RUN cd $TPCH_KIT_DIRECTORY/dbgen && make MACHINE=LINUX DATABASE=POSTGRESQL 
+RUN cd ${TPCH_KIT_DIRECTORY}/dbgen && make MACHINE=LINUX DATABASE=POSTGRESQL 
 
 COPY scripts/generate_tpch_data /usr/local/bin/generate_tpch_data
 
