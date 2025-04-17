@@ -32,5 +32,13 @@
                 }
             }
         },
+        {
+            "label": "launch pgadmin4",
+            "type": "shell",
+            "command": "pgadmin4",
+            "args": [
+                "--no-sandbox"
+            ]
+        },
     ],
 }

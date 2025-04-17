@@ -10,11 +10,12 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 SHELL ["/bin/bash", "-c"]
 
+RUN echo alias ll=\'ls -alF\' >>  ~/.bashrc
+
 # UPDATE and UPGRADE related
 # using RUN cache to speed up and prevent fetch all of your packages from the internet each time
 # RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
 #     --mount=target=/var/cache/apt,type=cache,id=apt \
-    
 
 # APT PACKAGES related
 RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
@@ -36,6 +37,7 @@ RUN --mount=type=cache,id=pip,target=/root/.cache/${REPOSITORY} \
 RUN curl -fsS https://www.pgadmin.org/static/packages_pgadmin_org.pub | gpg --dearmor -o /usr/share/keyrings/packages-pgadmin-org.gpg
 RUN echo "deb [signed-by=/usr/share/keyrings/packages-pgadmin-org.gpg] https://ftp.postgresql.org/pub/pgadmin/pgadmin4/apt/$(lsb_release -cs) pgadmin4 main" > /etc/apt/sources.list.d/pgadmin4.list
 
+# pgadmin4 related
 RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     --mount=target=/var/cache/apt,type=cache,id=apt \
     apt-get update && apt-get install -y --no-install-recommends \
@@ -46,14 +48,6 @@ RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     libgtk-3-0 \
     libasound2 \
     xvfb
-    # libatk-bridge2.0-0 \
-    # libcups2 \
-    # libxcomposite1 \
-    # libxrandr2 \
-    # libxdamage1 \
-    # libpango-1.0-0 \
-    # libxshmfence1 \
-    # 
 
 RUN ln -s /usr/pgadmin4/bin/pgadmin4 /usr/local/bin/pgadmin4
 
