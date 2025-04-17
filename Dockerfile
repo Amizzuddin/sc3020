@@ -64,12 +64,16 @@ COPY scripts/generate_tpch_data /usr/local/bin/generate_tpch_data
 FROM base AS prod
 ARG WORKSPACE
 
-EXPOSE 8888
+# Project1 related items
+# EXPOSE 8888
 
-# Add the build and remove source files
-COPY assignments/project1/sc3020_proj1.ipynb ./assignments/project1/
-COPY assignments/project1/games.txt ./assignments/project1/
-ENTRYPOINT [ "jupyter", "notebook", "--ip", "0.0.0.0", "--port", "8888","--allow-root" ]
+## Add the build and remove source files
+# COPY assignments/project1/sc3020_proj1.ipynb ./assignments/project1/
+# COPY assignments/project1/games.txt ./assignments/project1/
+# ENTRYPOINT [ "jupyter", "notebook", "--ip", "0.0.0.0", "--port", "8888","--allow-root" ]
+
+# Project2 related items
+RUN generate_tpch_data
 
 ############################################### DEVELOPMENT IMAGE ###############################################
 FROM base AS dev
