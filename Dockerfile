@@ -21,12 +21,41 @@ RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     --mount=target=/var/cache/apt,type=cache,id=apt \
     apt-get update && apt-get install -y --no-install-recommends \
     python3-pip \
-    pgadmin4 \
-    graphviz
+    curl \
+    graphviz \
+    libpq-dev \
+    build-essential \
+    gnupg2 \
+    lsb-release \
+    python3-dev
 
 COPY requirements.txt ./
 RUN --mount=type=cache,id=pip,target=/root/.cache/${REPOSITORY} \
     python3 -m pip install --upgrade -r requirements.txt
+
+RUN curl -fsS https://www.pgadmin.org/static/packages_pgadmin_org.pub | gpg --dearmor -o /usr/share/keyrings/packages-pgadmin-org.gpg
+RUN echo "deb [signed-by=/usr/share/keyrings/packages-pgadmin-org.gpg] https://ftp.postgresql.org/pub/pgadmin/pgadmin4/apt/$(lsb_release -cs) pgadmin4 main" > /etc/apt/sources.list.d/pgadmin4.list
+
+RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
+    --mount=target=/var/cache/apt,type=cache,id=apt \
+    apt-get update && apt-get install -y --no-install-recommends \
+    pgadmin4 \
+    libnss3 \
+    libatk1.0-0 \
+    libgbm-dev \
+    libgtk-3-0 \
+    libasound2 \
+    xvfb
+    # libatk-bridge2.0-0 \
+    # libcups2 \
+    # libxcomposite1 \
+    # libxrandr2 \
+    # libxdamage1 \
+    # libpango-1.0-0 \
+    # libxshmfence1 \
+    # 
+
+RUN ln -s /usr/pgadmin4/bin/pgadmin4 /usr/local/bin/pgadmin4
 
 ############################################### PRODUCTION IMAGE ###############################################
 FROM base AS prod
