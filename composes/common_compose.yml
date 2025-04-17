@@ -7,6 +7,8 @@ services:
     privileged: true
     stdin_open: true
     ipc: host
+    env_file:
+      - .env
     devices:
       - /dev:/dev
     security_opt:

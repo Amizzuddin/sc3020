@@ -87,7 +87,7 @@ check_command() {
     case $COMMAND in
         INIT)
             COMMAND_FUNCTION=""
-            git submodule update --init --recursive
+            # git submodule update --init --recursive
             # COMMAND_FUNCTION="init_command"
             # To ensure `execute_command()` does not process `init_command`
             # since all commands requires to invoke `init_command`
@@ -127,6 +127,7 @@ execute_command(){
 
 init_command(){
     echo -e "Initialized workspace for development"
+    git submodule update --init --recursive
     get_image_and_tag_name
     generate_env_file
     echo -e "${GREEN}Initialized workspace completed${NO_COLOR}"

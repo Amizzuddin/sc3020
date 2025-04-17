@@ -5,6 +5,7 @@ ARG TPCH_KIT_DIRECTORY
 FROM ubuntu:22.04 AS base
 ARG REPOSITORY
 ARG WORKSPACE
+
 ARG TPCH_KIT_DIRECTORY
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -53,6 +54,7 @@ RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
 RUN ln -s /usr/pgadmin4/bin/pgadmin4 /usr/local/bin/pgadmin4
 
 # tpch_kit related
+RUN mkdir -p ${TPCH_KIT_DIRECTORY}
 COPY external/tpch_kit ${TPCH_KIT_DIRECTORY}
 RUN cd ${TPCH_KIT_DIRECTORY}/dbgen && make MACHINE=LINUX DATABASE=POSTGRESQL 
 
@@ -63,8 +65,6 @@ FROM base AS prod
 ARG WORKSPACE
 
 EXPOSE 8888
-
-WORKDIR ${WORKSPACE}
 
 # Add the build and remove source files
 COPY assignments/project1/sc3020_proj1.ipynb ./assignments/project1/

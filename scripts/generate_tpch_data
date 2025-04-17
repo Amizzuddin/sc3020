@@ -6,9 +6,10 @@ if [ ! -d "${DSS_PATH}" ]; then
     mkdir -p ${DSS_PATH}
 fi
 
-if [ -d "${DSS_PATH}" ] && [ "$(ls -A "${DSS_PATH}")" ]; then
+if [ -d "${DSS_PATH}" ] && [ "$(ls -A ${DSS_PATH})" ] && [ "$(dirname ${DSS_PATH})" != "/" ]; then
     echo "Clearing contents in directory ${DSS_PATH}"
-    # rm -r ${DSS_PATH}/*
+    rm -r ${DSS_PATH}/*
 fi
 
+echo "Generating TPCH data file in '${DSS_PATH}'"
 ./dbgen

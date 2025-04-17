@@ -40,5 +40,10 @@
                 "--no-sandbox"
             ]
         },
+        {
+            "label": "Generate TPCH data files",
+            "type": "shell",
+            "command": "generate_tpch_data",
+        },
     ],
 }

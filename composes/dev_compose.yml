@@ -8,8 +8,6 @@ services:
       service: common
     depends_on:
       - postgres
-    environment:
-      REPOSITORY: ${REPOSITORY}
     volumes:
       # NOTE: Share docker instace
       - /usr/bin/docker:/usr/bin/docker 
