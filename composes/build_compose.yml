@@ -7,4 +7,6 @@ services:
       target: ${TARGET}
       args:
         REPOSITORY: ${REPOSITORY}
+        WORKSPACE: ${WORKSPACE}
+        TPCH_KIT_DIRECTORY: ${TPCH_KIT_DIRECTORY}
     image: ${REGISTRY_IMAGE}

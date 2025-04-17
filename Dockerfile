@@ -1,10 +1,11 @@
 ARG REPOSITORY
-ARG ROOT_DIRECTORY=/root
-ARG WORKSPACE=${ROOT_DIRECTORY}/${REPOSITORY}
+ARG WORKSPACE
+ARG TPCH_KIT_DIRECTORY
 ############################################### BASE IMAGE ###############################################
 FROM ubuntu:22.04 AS base
 ARG REPOSITORY
 ARG WORKSPACE
+ARG TPCH_KIT_DIRECTORY
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -50,6 +51,12 @@ RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     xvfb
 
 RUN ln -s /usr/pgadmin4/bin/pgadmin4 /usr/local/bin/pgadmin4
+
+# tpch_kit related
+COPY external/tpch_kit ${TPCH_KIT_DIRECTORY}
+RUN cd $TPCH_KIT_DIRECTORY/dbgen && make MACHINE=LINUX DATABASE=POSTGRESQL 
+
+COPY scripts/generate_tpch_data /usr/local/bin/generate_tpch_data
 
 ############################################### PRODUCTION IMAGE ###############################################
 FROM base AS prod
