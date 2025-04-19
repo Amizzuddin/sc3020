@@ -17,6 +17,8 @@ services:
       - ALL
     environment:
       DISPLAY: $DISPLAY
+      LC_ALL: en_US.UTF-8
+      LANG: en_US.UTF-8
     ports:
       - "8888:8888"
   

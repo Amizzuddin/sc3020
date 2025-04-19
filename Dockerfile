@@ -74,6 +74,13 @@ ARG WORKSPACE
 # ENTRYPOINT [ "jupyter", "notebook", "--ip", "0.0.0.0", "--port", "8888","--allow-root" ]
 
 # Project2 related items
+COPY assignments/project2 ./assignments/project2
+
+ENV PYTHONPATH=/root/assignments/project2
+
+ENTRYPOINT [ "python3", "project.py" ]
+
+# Project2 related items
 RUN generate_tpch_data
 
 ############################################### DEVELOPMENT IMAGE ###############################################
