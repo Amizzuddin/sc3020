@@ -1,6 +1,7 @@
+-- CREATE DATABASE tpch;
 
 /* Region table */
-CREATE DATABASE public.region;
+CREATE TABLE public.region
 (
     r_regionkey integer NOT NULL,
     r_name character(25) COLLATE pg_catalog."default" NOT NULL,
@@ -43,7 +44,7 @@ CREATE TABLE public.part
     p_name character varying(55) COLLATE pg_catalog."default" NOT NULL,
     p_mfgr character(25) COLLATE pg_catalog."default" NOT NULL,
     p_brand character(10) COLLATE pg_catalog."default" NOT NULL,
-    p_type character varying(25) pg_catalog."default" NOT NULL,
+    p_type character varying(25) COLLATE pg_catalog."default" NOT NULL,
     p_size integer NOT NULL,
     p_container character(10) COLLATE pg_catalog."default" NOT NULL,
     P_retailprice numeric(15,2) NOT NULL,
@@ -116,7 +117,7 @@ CREATE TABLE public.customer
     c_address character varying(40) COLLATE pg_catalog."default" NOT NULL,
     c_nationkey integer NOT NULL,
     c_phone character(10) COLLATE pg_catalog."default" NOT NULL,
-    c_acctbal numeric(15,2) COLLATE pg_catalog."default" NOT NULL,
+    c_acctbal numeric(15,2)  NOT NULL,
     c_mktsegment character(10) COLLATE pg_catalog."default" NOT NULL,
     c_comment character varying(117) COLLATE pg_catalog."default" NOT NULL,
     CONSTRAINT customer_pkey PRIMARY KEY (c_custkey),
@@ -145,7 +146,8 @@ CREATE TABLE public.orders
     o_clerk character(15) COLLATE pg_catalog."default" NOT NULL,
     o_shippingpriority character varying(79) COLLATE pg_catalog."default" NOT NULL,
     CONSTRAINT orders_pkey PRIMARY KEY (o_orderkey),
-    CONSTRAINT fk_orders FOREIGN KEY (o_custkey) MATCH SIMPLE
+    CONSTRAINT fk_orders FOREIGN KEY (o_custkey)
+        REFERENCES public.customer (c_custkey) MATCH SIMPLE
         ON UPDATE NO ACTION
         ON DELETE NO ACTION
 )
@@ -154,7 +156,7 @@ WITH (
 )
 TABLESPACE pg_default;
 
-ALTER TABLE public.order
+ALTER TABLE public.orders
     OWNER to postgres;
 
 /* Lineitem table */

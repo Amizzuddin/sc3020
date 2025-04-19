@@ -30,7 +30,8 @@ RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     build-essential \
     gnupg2 \
     lsb-release \
-    python3-dev
+    python3-dev \
+    python3-tk
 
 COPY requirements.txt ./
 RUN --mount=type=cache,id=pip,target=/root/.cache/${REPOSITORY} \

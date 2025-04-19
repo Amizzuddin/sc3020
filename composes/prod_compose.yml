@@ -4,3 +4,8 @@ services:
     extends:
       file: common_compose.yml
       service: common
+  
+  database:
+    extends:
+      file: common_compose.yml
+      service: database

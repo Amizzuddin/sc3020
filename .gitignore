@@ -6,3 +6,5 @@
 *.bin.metadata.json
 
 tpch_generated_files
+
+__pycache__

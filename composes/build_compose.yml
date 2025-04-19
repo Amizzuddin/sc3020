@@ -1,6 +1,6 @@
 services:
 
-  construction:
+  backend:
     build:
       context: ..
       dockerfile: Dockerfile
@@ -10,3 +10,9 @@ services:
         WORKSPACE: ${WORKSPACE}
         TPCH_KIT_DIRECTORY: ${TPCH_KIT_DIRECTORY}
     image: ${REGISTRY_IMAGE}
+  
+  database:
+    build:
+      context: ..
+      dockerfile: Dockerfile.database
+    image: ${REGISTRY}/${REPOSITORY}_postgres

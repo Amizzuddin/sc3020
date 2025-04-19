@@ -185,7 +185,7 @@ generate_env_file(){
 }
 
 build_command() {
-    local BUILD_COMMAND="docker-compose --file ${COMPOSES_DIRECTORY}/build_compose.yml build construction"
+    local BUILD_COMMAND="docker-compose --file ${COMPOSES_DIRECTORY}/build_compose.yml build"
     execute_and_validate_docker_compose_command $BUILD_COMMAND
 }
 

@@ -1,15 +1,38 @@
 #!/bin/bash
 
-cd $TPCH_KIT_DIRECTORY/dbgen
-if [ ! -d "${DSS_PATH}" ]; then
-    echo "Generate non existence directory: '${DSS_PATH}'"
-    mkdir -p ${DSS_PATH}
-fi
 
-if [ -d "${DSS_PATH}" ] && [ "$(ls -A ${DSS_PATH})" ] && [ "$(dirname ${DSS_PATH})" != "/" ]; then
-    echo "Clearing contents in directory ${DSS_PATH}"
-    rm -r ${DSS_PATH}/*
-fi
+generate_tpch_data(){
+    echo "Generating TPCH data files"
 
-echo "Generating TPCH data file in '${DSS_PATH}'"
-./dbgen
+    cd $TPCH_KIT_DIRECTORY/dbgen
+    if [ ! -d "${DSS_PATH}" ]; then
+        echo "Generate non existence directory: '${DSS_PATH}'"
+        mkdir -p ${DSS_PATH}
+    fi
+
+    if [ -d "${DSS_PATH}" ] && [ "$(ls -A ${DSS_PATH})" ] && [ "$(dirname ${DSS_PATH})" != "/" ]; then
+        echo "Clearing contents in directory ${DSS_PATH}"
+        rm -r ${DSS_PATH}/*
+    fi
+
+    echo "Generating TPCH data file in '${DSS_PATH}'"
+    ./dbgen
+}
+
+convert_generated_data_file_types(){
+    echo "Convert generated files from '.tbl' to '.csv' format"
+
+    local BASE_FILENAME=""
+    for FILE in ${DSS_PATH}/*; do
+    if [ -f "$FILE" ]; then
+        echo "Processing $FILE"
+        # Example: Processing /root/sc3020/tpch_generated_files/customer.tbl: customer.tbl
+        BASE_FILENAME="${FILE%.tbl}"
+        # echo "$(basename "$FILE"): '${BASE_FILENAME}'"
+        cp $FILE "${BASE_FILENAME}.csv"
+    fi
+    done
+}
+
+# generate_tpch_data
+convert_generated_data_file_types

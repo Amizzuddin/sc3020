@@ -16,7 +16,6 @@ typing
 uvicorn
 psycopg2-binary==2.9.5
 sql_metadata
-tk
 ttkbootstrap
 sqlparse
 pyodbc
