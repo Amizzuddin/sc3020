@@ -9,26 +9,53 @@
     },
     "problemMatcher":[],
     "tasks": [
+        // {
+        //     "label": "Execute External (Puyanfi) Reference1/Project1",
+        //     "type": "shell",
+        //     "command": "./project1",
+        //     "options": {
+        //         "cwd": "${workspaceFolder}/external/reference_1/project1/build"
+        //     }
+        // },
+        // {
+        //     "label": "Execute External (Puyanfi) reference1/Project2",
+        //     "type": "shell",
+        //     "command": "python3",
+        //     "args": [
+        //         "project.py"
+        //     ],
+        //     "options": {
+        //         "cwd": "${workspaceFolder}/external/reference_1/project2/src/sc3020",
+        //         "env": {
+        //             "PYTHONPATH": "${workspaceFolder}/external/reference_1/project2/src",
+        //             "HF_HOME": "/var/lib/postgresql"
+        //         }
+        //     }
+        // },
         {
-            "label": "Execute External Puyanfi/Project1",
+            "label": "launch pgadmin4",
             "type": "shell",
-            "command": "./project1",
-            "options": {
-                "cwd": "${workspaceFolder}/external/reference_1/project1/build"
-            }
+            "command": "pgadmin4",
+            "args": [
+                "--no-sandbox"
+            ]
         },
         {
-            "label": "Execute External Puyanfi/Project2",
+            "label": "Generate TPCH data files",
+            "type": "shell",
+            "command": "generate_tpch_data",
+        },
+        {
+            "label": "Execute Assignment2",
             "type": "shell",
             "command": "python3",
             "args": [
                 "project.py"
             ],
             "options": {
-                "cwd": "${workspaceFolder}/external/reference_1/project2/src/sc3020",
+                "cwd": "${workspaceFolder}/assignments/project2",
                 "env": {
-                    "PYTHONPATH": "${workspaceFolder}/external/reference_1/project2/src",
-                    "HF_HOME": "/var/lib/postgresql"
+                    "PYTHONPATH": "${workspaceFolder}/assignments/project2",
                 }
             }
         },

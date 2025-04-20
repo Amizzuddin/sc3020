@@ -4,3 +4,9 @@
 
 *.bin
 *.bin.metadata.json
+
+tpch_generated_files
+
+__pycache__
+img/
+initialPlan*

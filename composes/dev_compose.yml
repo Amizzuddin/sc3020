@@ -7,39 +7,26 @@ services:
       file: common_compose.yml
       service: common
     depends_on:
-      - postgres
-    environment:
-      REPOSITORY: ${REPOSITORY}
+      - database
     volumes:
       # NOTE: Share docker instace
       - /usr/bin/docker:/usr/bin/docker 
       - /var/run/docker.sock:/var/run/docker.sock
       - /usr/bin/docker-compose:/usr/bin/docker-compose
       - /usr/share/bash-completion/completions/docker:/usr/share/bash-completion/completions/docker
-      # NOTE: Share valoume mount among containers
-      - postgres:/var/lib/postgresql
+      # NOTE: Share volume mount among containers (reference1/project2)
+      # - tpch:/var/lib/postgresql
       # NOTE: Other development dependencies
       - /usr/local/share/ca-certificates:/usr/local/share/ca-certificates
       - /etc/ssl/certs:/etc/ssl/certs
-      - $HOME/.ssh:/postgres/.ssh
+      - $HOME/.ssh:/root/.ssh
       - $HOME/.gitconfig:/etc/.gitconfig
       - ../:/root/${REPOSITORY}
+      # NOTE: for pgadmin4
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /run/dbus/system_bus_socket:/run/dbus/system_bus_socket
 
-  postgres:
-    image: postgres
-    container_name: postgresql
-    restart: unless-stopped
-    volumes:
-      # NOTE: Share valoume mount among containers
-      - postgres:/var/lib/postgresql
-      # Initialize Database
-      - ../.devcontainer/initialization/init.sql:/docker-entrypoint-initdb.d/init.sql
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: sc3020
-    ports:
-      - 5432:5432
-
-# NOTE: Share valoume mount among containers
-volumes:
-  postgres:
+  database:
+    extends:
+      file: common_compose.yml
+      service: database

@@ -1,6 +1,16 @@
 services:
 
   production:
+    network_mode: "host"
     extends:
       file: common_compose.yml
       service: common
+    container_name: sc3020
+    image: docker.io/amizzuddin/sc3020:0.0.3
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+  
+  database:
+    extends:
+      file: common_compose.yml
+      service: database

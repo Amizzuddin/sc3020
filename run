@@ -8,12 +8,19 @@ REGISTRY="docker.io/amizzuddin"
 COMPOSES_DIRECTORY="composes"
 COMMAND_OUTPUT_FILE="command_output.log"
 
+REPOSITORY=$(basename -s .git `git config --get remote.origin.url`)
+WORKSPACE="/root/${REPOSITORY}"
+
+TPCH_KIT_DIRECTORY="/root/tpch_kit"
+DSS_CONFIG="${TPCH_KIT_DIRECTORY}/dbgen"
+DSS_QUERY="${DSS_CONFIG}/queries"
+DSS_PATH="${WORKSPACE}/tpch_generated_files"
 #TODO: Scirpt to be the entry point to 
 # 1) Clone submodules (if any)
 
 get_image_and_tag_name(){
     VERSION=$(get_latest_version_id)
-    REPOSITORY=$(basename -s .git `git config --get remote.origin.url`)
+
     if [ $TARGET == "PROD" ]; then
         IMAGE=$REPOSITORY
     else
@@ -80,7 +87,7 @@ check_command() {
     case $COMMAND in
         INIT)
             COMMAND_FUNCTION=""
-            git submodule update --init --recursive
+            # git submodule update --init --recursive
             # COMMAND_FUNCTION="init_command"
             # To ensure `execute_command()` does not process `init_command`
             # since all commands requires to invoke `init_command`
@@ -120,6 +127,7 @@ execute_command(){
 
 init_command(){
     echo -e "Initialized workspace for development"
+    git submodule update --init --recursive
     get_image_and_tag_name
     generate_env_file
     echo -e "${GREEN}Initialized workspace completed${NO_COLOR}"
@@ -129,23 +137,43 @@ generate_env_file(){
     echo -e "Generate .env file at '${COMPOSES_DIRECTORY}' directory"
     touch ${COMPOSES_DIRECTORY}/.env
 
+    declare -a ORDERED_KEYS # ENSURE iterate dictionary in a ordered manner
     declare -A ENVIRONMENTS_VARIABLES
     ENVIRONMENTS_VARIABLES["TARGET"]=${TARGET}
+    ORDERED_KEYS+=("TARGET")
     ENVIRONMENTS_VARIABLES["REPOSITORY"]=${REPOSITORY}
+    ORDERED_KEYS+=("REPOSITORY")
+    ENVIRONMENTS_VARIABLES["VERSION"]=${VERSION}
+    ORDERED_KEYS+=("VERSION")
+    ENVIRONMENTS_VARIABLES["WORKSPACE"]=${WORKSPACE}
+    ORDERED_KEYS+=("WORKSPACE")
     ENVIRONMENTS_VARIABLES["REGISTRY"]=${REGISTRY}
+    ORDERED_KEYS+=("REGISTRY")
     ENVIRONMENTS_VARIABLES["TAG"]=${VERSION}
+    ORDERED_KEYS+=("TAG")
     ENVIRONMENTS_VARIABLES["IMAGE"]=${IMAGE}
+    ORDERED_KEYS+=("IMAGE")
     ENVIRONMENTS_VARIABLES["IMAGE_TAG"]=${IMAGE_TAG}
+    ORDERED_KEYS+=("IMAGE_TAG")
     ENVIRONMENTS_VARIABLES["REGISTRY_IMAGE"]=${REGISTRY_IMAGE}
+    ORDERED_KEYS+=("REGISTRY_IMAGE")
+    ENVIRONMENTS_VARIABLES["TPCH_KIT_DIRECTORY"]=${TPCH_KIT_DIRECTORY}
+    ORDERED_KEYS+=("TPCH_KIT_DIRECTORY")
+    ENVIRONMENTS_VARIABLES["DSS_CONFIG"]=${DSS_CONFIG}
+    ORDERED_KEYS+=("DSS_CONFIG")
+    ENVIRONMENTS_VARIABLES["DSS_QUERY"]=${DSS_QUERY}
+    ORDERED_KEYS+=("DSS_QUERY")
+    ENVIRONMENTS_VARIABLES["DSS_PATH"]=${DSS_PATH}
+    ORDERED_KEYS+=("DSS_PATH")
 
     local LOOP_COUNTER=0
-    for KEY in "${!ENVIRONMENTS_VARIABLES[@]}";
+    for KEY in "${ORDERED_KEYS[@]}";
     do
         if [ $LOOP_COUNTER -eq 0 ]; then
             # Ensure contents in ${COMPOSES}/.env is overwritten
-            echo "export ${KEY}=${ENVIRONMENTS_VARIABLES[$KEY]}" > $COMPOSES_DIRECTORY/.env
+            echo "${KEY}=${ENVIRONMENTS_VARIABLES[$KEY]}" > $COMPOSES_DIRECTORY/.env
         else
-            echo "export ${KEY}=${ENVIRONMENTS_VARIABLES[$KEY]}" >> $COMPOSES_DIRECTORY/.env
+            echo "${KEY}=${ENVIRONMENTS_VARIABLES[$KEY]}" >> $COMPOSES_DIRECTORY/.env
         fi
 
         if [  $? -ne 0 ]; then
@@ -157,7 +185,7 @@ generate_env_file(){
 }
 
 build_command() {
-    local BUILD_COMMAND="docker-compose --file ${COMPOSES_DIRECTORY}/build_compose.yml build construction"
+    local BUILD_COMMAND="docker-compose --file ${COMPOSES_DIRECTORY}/build_compose.yml build"
     execute_and_validate_docker_compose_command $BUILD_COMMAND
 }
 

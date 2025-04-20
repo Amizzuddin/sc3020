@@ -1,0 +1,4 @@
+############################################### BASE IMAGE ###############################################
+FROM postgres AS base
+
+COPY .devcontainer/initialization/project2.sql /docker-entrypoint-initdb.d/
