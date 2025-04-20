@@ -16,7 +16,7 @@ generate_tpch_data(){
     fi
 
     echo "Generating TPCH data file in '${DSS_PATH}'"
-    ./dbgen
+    ./dbgen -s 1
 }
 
 convert_generated_data_file_types(){
@@ -34,5 +34,5 @@ convert_generated_data_file_types(){
     done
 }
 
-# generate_tpch_data
+generate_tpch_data
 convert_generated_data_file_types

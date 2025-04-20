@@ -19,6 +19,18 @@ RUN echo alias ll=\'ls -alF\' >>  ~/.bashrc
 # RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
 #     --mount=target=/var/cache/apt,type=cache,id=apt \
 
+# Install locales package (For Project2)
+RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
+    --mount=target=/var/cache/apt,type=cache,id=apt \
+    apt-get update && apt-get install -y --no-install-recommends \
+    locales
+RUN echo "en_US.UTF-8 UTF-8" > /etc/locale.gen && locale-gen
+
+# Set the environment variables (For Project2)
+ENV LANG=en_US.UTF-8
+ENV LANGUAGE=en_US:en
+ENV LC_ALL=en_US.UTF-8
+
 # APT PACKAGES related
 RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     --mount=target=/var/cache/apt,type=cache,id=apt \
@@ -74,11 +86,12 @@ ARG WORKSPACE
 # ENTRYPOINT [ "jupyter", "notebook", "--ip", "0.0.0.0", "--port", "8888","--allow-root" ]
 
 # Project2 related items
+WORKDIR ${WORKSPACE}
+
 COPY assignments/project2 ./assignments/project2
+ENV PYTHONPATH=${WORKSPACE}/assignments/project2
 
-ENV PYTHONPATH=/root/assignments/project2
-
-ENTRYPOINT [ "python3", "project.py" ]
+ENTRYPOINT [ "python3", "assignments/project2/project.py" ]
 
 # Project2 related items
 RUN generate_tpch_data

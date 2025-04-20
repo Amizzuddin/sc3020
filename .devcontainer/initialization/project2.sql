@@ -167,6 +167,7 @@ CREATE TABLE public.lineitem
     l_suppkey integer NOT NULL,
     l_linenumber integer NOT NULL,
     l_quantity numeric(15,2) NOT NULL,
+    l_extendedprice numeric(15,2) NOT NULL,
     l_discount numeric(15,2) NOT NULL,
     l_tax numeric(15,2) NOT NULL,
     l_returnflag character(1) COLLATE pg_catalog."default" NOT NULL,
